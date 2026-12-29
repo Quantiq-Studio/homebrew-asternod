@@ -5,11 +5,19 @@ class AsternodSource < Formula
   version "0.9.2"
   sha256 "b82ddb1eb037eaf27cf2e242610f49db0b49ebc73e9707cb7d17965cf7fa65c2"
   license "MIT"
+  revision 1
 
   depends_on xcode: ["15.0", :build]
   depends_on macos: :sonoma
 
   def install
+    # SwiftUI macro expansion cannot create a nested sandbox in Homebrew's
+    # existing build sandbox. Keep Homebrew's outer sandbox enabled; disable
+    # only the compiler's nested subprocess sandbox when the flag exists.
+    swift_help = Utils.safe_popen_read("xcrun", "swiftc", "-help-hidden")
+    if swift_help.include?("-disable-sandbox")
+      inreplace "build.sh", "xcrun swiftc -swift-version", "xcrun swiftc -disable-sandbox -swift-version"
+    end
     system "./build.sh"
     prefix.install "build/Asternod.app"
     (bin/"asternod").write <<~EOS
