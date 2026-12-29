@@ -1,11 +1,10 @@
 class AsternodSource < Formula
   desc "Native Git client for macOS (local source build)"
   homepage "https://github.com/Quantiq-Studio/asternod"
-  url "https://github.com/Quantiq-Studio/asternod/archive/05d61ac92cacf2292b906e0fe955c405a33c64a0.tar.gz"
-  version "0.9.2"
-  sha256 "b82ddb1eb037eaf27cf2e242610f49db0b49ebc73e9707cb7d17965cf7fa65c2"
+  url "https://github.com/Quantiq-Studio/asternod/archive/4ba1b882f4fe4967dd80a25ae687d6b0f8718cf6.tar.gz"
+  version "0.9.4"
+  sha256 "74338088770ea09f29946219fae22386522ca51136cfac7c7bfa32230fd15a9e"
   license "MIT"
-  revision 1
 
   depends_on xcode: ["15.0", :build]
   depends_on macos: :sonoma
